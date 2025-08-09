@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jesus' Commandments App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primaryBlue: '#1e40af',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100">
+    <div id="root"></div>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const commands = [
+            {
+                title: "Love God",
+                verse: "Mark 12:30 - Love the Lord your God with all your heart and with all your soul and with all your mind and with all your strength.",
+                reason: "This is the first and greatest commandment, foundational to all others. It reorients our entire being towards our Creator, recognizing His supreme worth and authority as sovereign over all creation. Our love for Him is a response to His prior, electing love for us.",
+                steps: "Spend time in prayer and worship daily, acknowledging His majesty and grace. Meditate deeply on His Word, seeking to understand His character and will as revealed in Scripture. Prioritize Him above all else in your decisions and affections, trusting in His providential care."
+            },
+            {
+                title: "Love Your Neighbor",
+                verse: "Mark 12:31 - The second is this: 'Love your neighbor as yourself.' There is no commandment greater than these.",
+                reason: "Flowing from our love for God, this command reflects His image in us. As God has shown covenantal love and mercy to His people, so we are called to extend genuine, selfless love to those around us, recognizing their inherent dignity as image-bearers, even if fallen.",
+                steps: "Actively seek the welfare of others, both within and outside the church. Practice hospitality, generosity, and compassion. Speak truth in love, and be quick to forgive, remembering Christ's forgiveness of you. Engage in acts of mercy and justice in your community."
+            },
+            {
+                title: "Make Disciples",
+                verse: "Matthew 28:19-20 - Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey everything I have commanded you.",
+                reason: "This Great Commission is the church's primary task until Christ returns. It is a sovereign call to extend God's kingdom through the proclamation of the gospel, the administration of the sacraments, and the teaching of all Christ's commands, bringing glory to God through the salvation of His elect from every tribe and tongue.",
+                steps: "Support global and local missions through prayer and giving. Share the gospel clearly and winsomely when opportunities arise. Mentor new believers, teaching them sound doctrine and encouraging obedience to Christ. Live a life that commends the gospel to those around you."
+            },
+            {
+                title: "Repent and Believe",
+                verse: "Mark 1:15 - The time has come, the kingdom of God has come near. Repent and believe the good news!",
+                reason: "This is the foundational response to God's gracious call to salvation. Repentance is a Spirit-wrought turning from sin to God, acknowledging our depravity and His holiness. Belief is a trusting reliance on Christ alone for salvation, recognizing His finished work on the cross as sufficient for our justification and sanctification.",
+                steps: "Regularly confess your sins to God, seeking His forgiveness through Christ. Continually renew your faith in the gospel, meditating on Christ's atoning work. Live a life consistent with your repentance, striving for holiness by the power of the Holy Spirit."
+            },
+            {
+                title: "Seek First the Kingdom",
+                verse: "Matthew 6:33 - But seek first his kingdom and his righteousness, and all these things will be given to you as well.",
+                reason: "This command calls us to prioritize God's sovereign rule and His perfect justice above all earthly concerns. It is an act of faith in His providence, trusting that as we align our lives with His purposes, He will graciously provide for our needs. Our pursuit of righteousness is not for merit, but as a fruit of our justification in Christ.",
+                steps: "Make decisions based on biblical principles rather than worldly gain. Devote time to studying God's Word and prayer to understand His will. Act justly, love mercy, and walk humbly with your God in all areas of life. Trust God with your future, knowing He works all things for His glory and your good."
+            },
+            {
+                title: "Do Not Worry",
+                verse: "Matthew 6:25 - Therefore I tell you, do not worry about your life, what you will eat or drink; or about your body, what you will wear. Is not life more than food, and the body more than clothes?",
+                reason: "This command is a direct challenge to our lack of faith in God's meticulous providence. Worry betrays a distrust in His sovereign care and goodness. As Reformed believers, we affirm that God orchestrates all things for His glory and the good of His people, freeing us from anxious striving.",
+                steps: "When anxious thoughts arise, consciously turn them into prayers, casting your cares on God. Remind yourself of God's past faithfulness and His promises in Scripture. Practice contentment in all circumstances, knowing that God is in control. Focus on present duties, trusting God with the future."
+            },
+            {
+                title: "Pray in Secret",
+                verse: "Matthew 6:6 - But when you pray, go into your room, close the door and pray to your Father, who is unseen. Then your Father, who sees what is done in secret, will reward you.",
+                reason: "This command emphasizes the sincerity and intimacy of prayer. True prayer is not for human applause but a humble, dependent communion with our heavenly Father, who knows our hearts. It reflects our reliance on His grace and sovereignty, rather than our own performance.",
+                steps: "Establish a regular, private time and place for prayer. Focus on genuine communication with God, expressing adoration, confession, thanksgiving, and supplication. Prioritize listening to God through His Word as part of your prayer life. Let your public prayers flow from your private devotion."
+            },
+            {
+                title: "Forgive Others",
+                verse: "Matthew 6:14-15 - For if you forgive other people when they sin against you, your heavenly Father will also forgive you. But if you do not forgive others their sins, your Father will not forgive your sins.",
+                reason: "Our ability to forgive others is a direct outflow and evidence of God's gracious forgiveness extended to us through Christ. As those who have received immense mercy, we are called to reflect that same mercy to those who wrong us, not as a means to earn forgiveness, but as a fruit of having been forgiven.",
+                steps: "Consciously choose to release bitterness and resentment. Pray for those who have wronged you. Seek reconciliation where possible and appropriate, but always extend forgiveness in your heart. Remember the depth of Christ's forgiveness for your own sins, which empowers you to forgive others."
+            },
+            {
+                title: "Be Salt and Light",
+                verse: "Matthew 5:13-16 - You are the salt of the earth... You are the light of the world... Let your light shine before others, that they may see your good deeds and glorify your Father in heaven.",
+                reason: "As believers, we are called to be a preserving and illuminating influence in a fallen world. Our good works, which God has prepared beforehand for us to do (Eph. 2:10), are not for self-glory but to point others to the glory of God, demonstrating the transformative power of His grace in our lives.",
+                steps: "Live with integrity and moral purity in all areas of life. Engage actively in your community, seeking opportunities to serve and speak truth. Let your actions and words consistently reflect Christ's character. Be prepared to give a reason for the hope that is within you, always with gentleness and respect."
+            },
+            {
+                title: "Take Up Your Cross",
+                verse: "Matthew 16:24 - Then Jesus said to his disciples, 'Whoever wants to be my disciple must deny themselves and take up their cross and follow me.'",
+                reason: "Discipleship to Christ involves a radical reorientation of our lives, crucifying the old self and living for Him. This self-denial is not self-punishment but a joyful submission to God's will, recognizing that our lives are no longer our own but belong to Christ, who bought us with a price. It is a daily commitment to sanctification, following Christ even in suffering.",
+                steps: "Identify areas where your desires conflict with God's will and consciously choose obedience. Embrace difficulties and trials as opportunities for spiritual growth and conformity to Christ. Prioritize Christ's glory and the advancement of His kingdom over personal comfort or worldly success. Regularly examine your motives and align them with God's Word."
+            },
+            {
+                title: "Abide in Me",
+                verse: "John 15:4 - Abide in me, and I in you. As the branch cannot bear fruit by itself, unless it abides in the vine, neither can you, unless you abide in me.",
+                reason: "This command underscores our complete dependence on Christ for spiritual life and fruitfulness. Abiding in Christ signifies a continuous, intimate union with Him through faith, prayer, and obedience to His Word. It is through this union, wrought by the Holy Spirit, that we receive the grace necessary for sanctification and good works, which are the evidence of true faith.",
+                steps: "Cultivate a consistent devotional life, spending time in God's Word and prayer. Seek to obey Christ's commands, knowing that obedience is a fruit of abiding. Rely on the Holy Spirit to empower you for godly living. Regularly participate in the sacraments and fellowship of the church, which are means of grace."
+            },
+            {
+                title: "Wash One Another's Feet",
+                verse: "John 13:14 - Now that I, your Lord and Teacher, have washed your feet, you also should wash one another's feet.",
+                reason: "This command exemplifies humble, selfless service within the community of believers. It calls us to imitate Christ's condescending love and servant leadership, putting the needs of others before our own. In a Reformed context, this service is a tangible expression of our gratitude for God's grace and our love for our fellow saints, building up the body of Christ.",
+                steps: "Actively look for opportunities to serve others, especially within the church, even in seemingly small or unnoticed ways. Be willing to humble yourself and take on tasks that might be considered beneath you. Practice empathy and compassion, seeking to understand and meet the needs of your brothers and sisters in Christ. Serve without expectation of recognition or reward."
+            }
+        ];
+
+        function CommandItem({ title, verse, reason, steps }) {
+            const [isOpen, setIsOpen] = useState(false);
+            const [isCompleted, setIsCompleted] = useState(false);
+
+            const handleCompleteClick = (e) => {
+                e.stopPropagation();
+                setIsCompleted(!isCompleted);
+            };
+
+            return (
+                <div className="bg-white p-4 mb-4 rounded-lg shadow-md cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
+                    <div className="flex justify-between items-center">
+                        <h3 className="text-lg font-semibold text-primaryBlue">{title}</h3>
+                        <button
+                            className={`px-4 py-2 rounded ${isCompleted ? 'bg-green-500' : 'bg-primaryBlue'} text-white`}
+                            onClick={handleCompleteClick}
+                            aria-label={isCompleted ? 'Mark as not understood' : 'Mark as understood'}
+                        >
+                            {isCompleted ? 'Understood (Completed)' : 'Learn This'}
+                        </button>
+                    </div>
+                    {isOpen && (
+                        <div className="mt-4">
+                            <p><strong className="text-primaryBlue">Verse:</strong> {verse}</p>
+                            <p><strong className="text-primaryBlue">Why it matters:</strong> {reason}</p>
+                            <p><strong className="text-primaryBlue">How to apply:</strong> {steps}</p>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function App() {
+            const [verse, setVerse] = useState(null);
+
+            const fetchVerse = () => {
+                const randomIndex = Math.floor(Math.random() * commands.length);
+                setVerse(commands[randomIndex]);
+            };
+
+            useEffect(() => {
+                fetchVerse();
+            }, []);
+
+            return (
+                <div className="min-h-screen bg-gray-100">
+                    <header className="bg-primaryBlue text-white py-6 text-center">
+                        <h1 className="text-4xl font-bold">Jesus' Commandments App</h1>
+                        <p className="mt-2">Learn and live the commands of Jesus</p>
+                        <a href="https://x.ai" className="text-gray-200 underline">Visit our website</a>
+                    </header>
+                    <nav className="flex justify-center space-x-4 py-4">
+                        <a href="/" className="text-primaryBlue font-semibold">Home</a>
+                        <a href="/about" className="text-primaryBlue font-semibold">Learning to Follow Jesus</a>
+                    </nav>
+                    <main className="max-w-4xl mx-auto p-4">
+                        <section className="bg-white p-6 rounded-lg shadow-md mb-8 text-center">
+                            <h2 className="text-2xl font-semibold text-primaryBlue mb-4">Welcome</h2>
+                            <p className="text-lg text-gray-700">Welcome to the Reformed Jesus' Command App. This is a tool to help us know and apply the life-giving commands of Jesus. Through the grace of the Holy Spirit, may we find joyful obedience not as a burden, but as the path to true freedom, reflecting the simple trust of a child in their Father.</p>
+                            <p className="text-lg text-gray-700 mt-2">May the Lord bless and strengthen us all in our walk with Him. From Jason, please visit my website: <a href="https://churchconcern.great-site.net/" className="text-primaryBlue underline">https://churchconcern.great-site.net/</a></p>
+                            <a
+                                href="https://churchconcern.great-site.net/"
+                                className="mt-4 inline-block px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700"
+                                aria-label="Visit Keep Grounded website"
+                            >
+                                Keep Grounded
+                            </a>
+                        </section>
+                        <section className="bg-white p-6 rounded-lg shadow-md mb-8 text-center">
+                            <h2 className="text-2xl font-semibold text-primaryBlue mb-4">Random Command</h2>
+                            {verse ? (
+                                <>
+                                    <p className="text-lg text-gray-700">{verse.verse}</p>
+                                    <button
+                                        className="mt-4 px-6 py-2 bg-primaryBlue text-white rounded hover:bg-blue-700"
+                                        onClick={fetchVerse}
+                                        aria-label="Get another command"
+                                    >
+                                        Get Another Command
+                                    </button>
+                                </>
+                            ) : (
+                                <p>Loading...</p>
+                            )}
+                        </section>
+                        <section>
+                            <h2 className="text-2xl font-semibold text-primaryBlue mb-4">The Top 12 Jesus Commands</h2>
+                            {commands.map((cmd, index) => (
+                                <CommandItem
+                                    key={index}
+                                    title={cmd.title}
+                                    verse={cmd.verse}
+                                    reason={cmd.reason}
+                                    steps={cmd.steps}
+                                />
+                            ))}
+                        </section>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
